@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PetCare</title>
+<style>
+:root{--green:#176b5b;--mint:#e6f5ef;--cream:#fffaf3;--orange:#f28b4b;--ink:#21302d;--muted:#71807c;--line:#e6ebe8;--white:#fff;--danger:#c94d4d;box-sizing:border-box}*{box-sizing:inherit}body{margin:0;background:#f5f7f6;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}.app{max-width:430px;min-height:100vh;margin:auto;background:var(--cream);box-shadow:0 0 30px #173d3018}.top{padding:24px 22px 18px;background:var(--white);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:800;color:var(--green)}.brand span{color:var(--orange)}.top small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.iconbtn{border:0;background:var(--mint);color:var(--green);width:42px;height:42px;border-radius:14px;font-size:20px;cursor:pointer}.content{padding:22px}.hero{background:linear-gradient(135deg,#176b5b,#2c9278);color:white;padding:22px;border-radius:24px;overflow:hidden;position:relative}.hero:after{content:'🐶 🐱';position:absolute;right:10px;bottom:8px;font-size:50px;opacity:.85}.hero h1{font-size:25px;line-height:1.12;margin:0 0 9px;max-width:230px}.hero p{margin:0;opacity:.86;max-width:250px;font-size:14px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.section-title h2{font-size:18px;margin:0}.link{background:none;border:0;color:var(--green);font-weight:700;cursor:pointer}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.choice{border:1px solid var(--line);background:var(--white);border-radius:20px;padding:20px 16px;text-align:left;cursor:pointer;transition:.2s}.choice:hover{transform:translateY(-2px);border-color:var(--green)}.choice .emoji{font-size:34px}.choice strong{display:block;margin-top:10px;font-size:17px}.choice small{color:var(--muted)}.service-list,.product-list{display:grid;gap:12px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:15px}.provider{display:flex;gap:12px;align-items:center}.avatar{width:47px;height:47px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:25px}.provider h3,.card h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:13px}.rating{color:#d78628;font-size:13px;margin-top:5px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-weight:800;color:var(--green);white-space:nowrap}.btn{border:0;background:var(--green);color:white;border-radius:12px;padding:11px 14px;font-weight:750;cursor:pointer}.btn.secondary{background:var(--mint);color:var(--green)}.btn.danger{background:#fff0f0;color:var(--danger)}.filters{display:flex;gap:8px;overflow:auto;margin-bottom:15px}.filters select,.filters input{border:1px solid var(--line);background:white;border-radius:10px;padding:10px;font:inherit;color:var(--ink);min-width:125px}.back{border:0;background:none;color:var(--green);font-weight:700;padding:0 0 16px;cursor:pointer}.calendar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.slot{padding:11px 5px;background:#f4faf7;border:1px solid #cde8df;border-radius:11px;color:var(--green);cursor:pointer;font-size:12px}.slot.selected{background:var(--green);color:white}.product{display:flex;gap:13px;align-items:center}.productpic{width:62px;height:62px;background:#fff0df;border-radius:15px;display:grid;place-items:center;font-size:30px}.qty{display:flex;align-items:center;gap:9px}.qty button{width:27px;height:27px;border:0;border-radius:8px;background:var(--mint);color:var(--green);font-weight:bold;cursor:pointer}.nav{position:sticky;bottom:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 4px}.nav button{border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer}.nav button.active{color:var(--green);font-weight:800}.empty{text-align:center;color:var(--muted);padding:35px 10px}.notice{padding:13px;border-radius:13px;background:#fff4e8;color:#8b5b30;font-size:13px;margin:12px 0}.tag{font-size:11px;background:var(--mint);color:var(--green);padding:5px 8px;border-radius:20px;font-weight:700}.hidden{display:none}.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#21302d;color:white;padding:12px 18px;border-radius:12px;font-size:13px;display:none;z-index:5}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:white}.slot:disabled{background:#f1f3f2;border-color:var(--line);color:#b4bdb9;cursor:not-allowed;text-decoration:line-through}.btn:disabled{background:#dfe5e2;color:var(--muted);cursor:not-allowed}.card.cancelled{opacity:.6}.qty span{min-width:18px;text-align:center;font-weight:700}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.login-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:26px 22px;margin-top:18px;text-align:center}.login-card h2{margin:0 0 8px;font-size:20px}.login-card p{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.45}#googleBtn{display:flex;justify-content:center;min-height:44px}.login-note{font-size:12px;color:var(--muted);margin-top:18px}.account{display:flex;gap:8px;align-items:center}.iconbtn img{width:100%;height:100%;border-radius:14px;object-fit:cover}.app.logged-out .nav,.app.logged-out .account{display:none}
+</style>
+<script src="https://accounts.google.com/gsi/client" async></script>
+</head>
+<body>
+<div class="app logged-out"><header class="top"><div><div class="brand">Pet<span>Care</span> 🐾</div><small id="greeting">Como podemos ajudar?</small></div><div class="account"><button class="iconbtn" onclick="show('orders')" aria-label="Minha atividade">🛍️</button><button id="accountBtn" class="iconbtn" onclick="logout()" aria-label="Sair da conta" title="Sair da conta">👤</button></div></header>
+<section id="login" class="content hidden"><section class="hero"><h1>Tudo para o bem-estar do seu pet</h1><p>Agende cuidados e compre produtos com praticidade.</p></section><div class="login-card"><h2>Entre para continuar</h2><p>Use sua conta Google para agendar serviços e acompanhar suas compras.</p><div id="googleBtn"></div><div id="loginMsg" class="notice hidden"></div><div class="login-note">Usamos só seu nome, e-mail e foto da conta Google.</div></div></section>
+<main id="home" class="content hidden"><section class="hero"><h1>Tudo para o bem-estar do seu pet</h1><p>Agende cuidados e compre produtos com praticidade.</p></section><div class="section-title"><h2>O que você procura?</h2></div><div class="choice-grid"><button class="choice" onclick="show('services')"><div class="emoji">🛁</div><strong>Serviço</strong><small>Cuidados e saúde</small></button><button class="choice" onclick="show('products')"><div class="emoji">🛒</div><strong>Produto</strong><small>Para cães e gatos</small></button></div><div class="section-title"><h2>Próximos compromissos</h2><button class="link" onclick="show('orders')">Ver todos</button></div><div id="homeOrders"></div></main>
+<section id="services" class="content hidden"><button class="back" onclick="show('home')">← Início</button><h2>Encontre um serviço</h2><div class="filters"><select id="serviceType" onchange="renderProviders()" aria-label="Tipo de serviço"></select><input id="serviceDate" type="date" onchange="renderProviders()" aria-label="Data desejada"></div><div id="providers" class="service-list"></div></section>
+<section id="booking" class="content hidden"><button class="back" onclick="show('services')">← Serviços</button><div id="bookingBody"></div></section>
+<section id="profile" class="content hidden"><button class="back" onclick="show('services')">← Serviços</button><div id="profileBody"></div></section>
+<section id="products" class="content hidden"><button class="back" onclick="show('home')">← Início</button><h2>Produtos</h2><div class="filters"><select id="category" onchange="renderProducts()" aria-label="Categoria"><option value="">Todas as categorias</option></select></div><div id="productsList" class="product-list"></div></section>
+<section id="orders" class="content hidden"><button class="back" onclick="show('home')">← Início</button><h2>Minha atividade</h2><div id="orderFilters" class="filters"><button class="btn" data-filter="all" onclick="renderOrders('all')">Todos</button><button class="btn secondary" data-filter="service" onclick="renderOrders('service')">Serviços</button><button class="btn secondary" data-filter="product" onclick="renderOrders('product')">Produtos</button></div><div id="ordersList"></div></section>
+<nav class="nav"><button data-tab="home" onclick="show('home')" class="active">⌂<br>Início</button><button data-tab="services" onclick="show('services')">♡<br>Serviços</button><button data-tab="products" onclick="show('products')">▣<br>Produtos</button><button data-tab="orders" onclick="show('orders')">◷<br>Atividade</button></nav></div><div id="toast" class="toast" role="status"></div>
+<script>
+// ---------- configuração ----------
+// Mesmo endereço da API por padrão. Para um front hospedado em outro domínio,
+// defina window.PETCARE_API = 'https://sua-api' antes deste script.
+const API = (window.PETCARE_API || '') + '/api';
+
+// ---------- utilitários ----------
+const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function todayIso() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+function fmtDate(iso) { const [y, m, d] = iso.slice(0, 10).split('-'); return `${d}/${m}/${y}`; }
+function fmtDateTime(iso) { return `${fmtDate(iso)} às ${iso.slice(11, 16)}`; }
+const fmtNota = n => n == null ? 'Novo' : Number(n).toFixed(1).replace('.', ',');
+const fmtKm = (km, bairro) => [km != null ? `📍 ${Number(km).toFixed(1).replace('.', ',')} km` : '📍', bairro].filter(Boolean).map(esc).join(' · ');
+const LOADING = '<div class="empty">Carregando…</div>';
+const errorBox = (msg, retry) => `<div class="notice">${esc(msg)}${retry ? `<br><button class="btn secondary" style="margin-top:10px" onclick="${retry}">Tentar de novo</button>` : ''}</div>`;
+
+async function api(path, { method = 'GET', body } = {}) {
+  let res;
+  try {
+    const headers = { 'X-PetCare': '1' };
+    if (body) headers['Content-Type'] = 'application/json';
+    res = await fetch(API + path, { method, headers, credentials: 'include', body: body ? JSON.stringify(body) : undefined });
+  } catch {
+    throw new Error('Sem conexão com o servidor. Verifique sua internet.');
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const e = new Error(data.erro || 'O servidor não respondeu como esperado. Tente de novo.'); e.status = res.status;
+    if (res.status === 401 && !path.startsWith('/auth/') && path !== '/me') showLogin('Sua sessão terminou. Entre de novo.');
+    throw e;
+  }
+  return data;
+}
+
+// Evita que uma resposta antiga sobrescreva uma mais nova na mesma área
+const seq = {};
+const ticket = key => (seq[key] = (seq[key] || 0) + 1);
+const isCurrent = (key, t) => seq[key] === t;
+
+// ---------- estado ----------
+let currentFilter = 'all', currentProvider = null, selectedSlot = null;
+const qty = {};
+
+// ---------- navegação ----------
+const TAB = { login: '', home: 'home', services: 'services', booking: 'services', profile: 'services', products: 'products', orders: 'orders' };
+function show(id) {
+  document.querySelectorAll('.app > main, .app > section').forEach(x => x.classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === TAB[id]));
+  if (id === 'services') renderProviders();
+  if (id === 'products') renderProducts();
+  if (id === 'orders') renderOrders('all');
+  if (id === 'home') renderHome();
+  window.scrollTo(0, 0);
+}
+
+// ---------- serviços ----------
+async function renderProviders() {
+  const t = ticket('providers'), type = $('serviceType').value, date = $('serviceDate').value;
+  if (!type) return;
+  if (date && date < todayIso()) { $('providers').innerHTML = '<div class="notice">Escolha uma data a partir de hoje.</div>'; return; }
+  $('providers').innerHTML = LOADING;
+  try {
+    const list = await api(`/prestadores?servico=${encodeURIComponent(type)}${date ? '&data=' + date : ''}`);
+    if (!isCurrent('providers', t)) return;
+    $('providers').innerHTML = list.length ? list.map(p => {
+      const n = p.horariosLivres;
+      const disp = n == null ? '' : ` · ${n} ${n > 1 ? 'horários livres' : 'horário livre'} em ${fmtDate(date)}`;
+      return `<div class="card"><div class="provider"><div class="avatar">${esc(p.icone)}</div><div><h3><button class="link" style="padding:0;font-size:16px" onclick="openProfile(${p.id})">${esc(p.nome)}</button></h3><div class="muted">${fmtKm(p.distanciaKm, p.bairro)}</div><div class="rating">★ ${fmtNota(p.nota)} · ${esc(type)}${disp}</div></div></div><div class="row" style="margin-top:14px"><span class="price">${BRL.format(p.preco)}</span><button class="btn" onclick="openBooking(${p.id})">Ver horários</button></div></div>`;
+    }).join('') : `<div class="empty">Nenhum prestador oferece ${esc(type.toLowerCase())}${date ? ' com horário livre em ' + fmtDate(date) : ''}. Tente outro serviço${date ? ' ou outra data' : ''}.</div>`;
+  } catch (e) { if (isCurrent('providers', t)) $('providers').innerHTML = errorBox(e.message, 'renderProviders()'); }
+}
+
+async function openProfile(id) {
+  show('profile');
+  $('profileBody').innerHTML = LOADING;
+  try {
+    const p = await api(`/prestadores/${id}`);
+    const n = p.nota == null ? 0 : Math.round(p.nota);
+    const avaliacoes = p.nota == null ? 'Ainda sem avaliações' : `★ ${fmtNota(p.nota)} / 5,0 · ${p.qtdAvaliacoes} avaliações`;
+    const ranking = p.nota == null ? '' : `<div class="notice"><b>Ranking de avaliação</b><div style="margin-top:8px">${'★'.repeat(n)}${'☆'.repeat(5 - n)} <span class="muted">${fmtNota(p.nota)} de 5</span></div><div style="margin-top:6px;height:8px;background:#e9f0ed;border-radius:8px"><div style="width:${(p.nota / 5 * 100).toFixed(0)}%;height:100%;background:var(--orange);border-radius:8px"></div></div></div>`;
+    $('profileBody').innerHTML = `<div class="card"><div class="provider"><div class="avatar">${esc(p.icone)}</div><div><h2 style="margin:0;font-size:21px">${esc(p.nome)}</h2><div class="rating">${avaliacoes}</div></div></div>${ranking}<h3 style="margin-top:22px">Endereço</h3><div class="muted">${esc(p.endereco)}</div><h3 style="margin-top:20px">Contato</h3><div class="muted">📞 ${esc(p.telefone)}</div><h3 style="margin-top:20px">Serviços oferecidos</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:9px">${p.servicos.map(s => `<span class="tag">${esc(s.tipo)} · ${BRL.format(s.preco)}</span>`).join('')}</div><button class="btn" style="width:100%;margin-top:24px" onclick="openBooking(${p.id})">Ver horários e agendar</button></div>`;
+  } catch (e) { $('profileBody').innerHTML = errorBox(e.message, `openProfile(${id})`); }
+}
+
+async function openBooking(id) {
+  show('booking');
+  selectedSlot = null;
+  $('bookingBody').innerHTML = LOADING;
+  try {
+    const p = await api(`/prestadores/${id}`);
+    currentProvider = p;
+    const type = $('serviceType').value;
+    const serv = p.servicos.some(s => s.tipo === type) ? type : p.servicos[0]?.tipo;
+    const d = $('serviceDate').value, date = d && d >= todayIso() ? d : todayIso();
+    $('bookingBody').innerHTML = `<div class="card"><div class="provider"><div class="avatar">${esc(p.icone)}</div><div><h3>${esc(p.nome)}</h3><div class="muted">${fmtKm(p.distanciaKm, p.bairro)}</div></div></div><h3 style="margin-top:22px">Serviço</h3><select id="bookService" class="field" onchange="updatePrice()">${p.servicos.map(s => `<option value="${esc(s.tipo)}"${s.tipo === serv ? ' selected' : ''}>${esc(s.tipo)}</option>`).join('')}</select><h3 style="margin-top:18px">Escolha uma data e horário</h3><input id="bookDate" class="field" type="date" min="${todayIso()}" value="${date}" onchange="loadSlots()"><div id="slots" class="calendar"></div><div id="bookPrice" class="notice"></div><button id="confirmBtn" class="btn" style="width:100%" onclick="confirmBooking()">Confirmar agendamento</button></div>`;
+    updatePrice();
+    loadSlots();
+  } catch (e) { $('bookingBody').innerHTML = errorBox(e.message, `openBooking(${id})`); }
+}
+
+function updatePrice() {
+  const s = currentProvider.servicos.find(x => x.tipo === $('bookService').value);
+  $('bookPrice').innerHTML = `Valor do serviço: <b>${BRL.format(s.preco)}</b>. O pagamento será confirmado após a revisão do agendamento.`;
+}
+
+async function loadSlots() {
+  const t = ticket('slots'), date = $('bookDate').value;
+  selectedSlot = null;
+  if (!date || date < todayIso()) { $('slots').innerHTML = '<div class="muted" style="grid-column:1/-1">Escolha uma data a partir de hoje.</div>'; return; }
+  $('slots').innerHTML = '<div class="muted" style="grid-column:1/-1">Carregando horários…</div>';
+  try {
+    const slots = await api(`/prestadores/${currentProvider.id}/horarios?data=${date}`);
+    if (!isCurrent('slots', t)) return;
+    if (!slots.length) { $('slots').innerHTML = '<div class="muted" style="grid-column:1/-1">O prestador não atende nesta data. Escolha outro dia.</div>'; return; }
+    $('slots').innerHTML = slots.map(s => `<button class="slot"${s.disponivel ? '' : ' disabled title="Indisponível"'} onclick="selectSlot(this)">${esc(s.hora)}</button>`).join('')
+      + (slots.some(s => s.disponivel) ? '' : '<div class="muted" style="grid-column:1/-1">Sem horários livres nesta data. Escolha outro dia.</div>');
+  } catch (e) { if (isCurrent('slots', t)) $('slots').innerHTML = `<div class="muted" style="grid-column:1/-1">${esc(e.message)}</div>`; }
+}
+
+function selectSlot(el) { document.querySelectorAll('.slot').forEach(x => x.classList.remove('selected')); el.classList.add('selected'); selectedSlot = el.textContent; }
+
+async function confirmBooking() {
+  const date = $('bookDate').value;
+  if (!date || date < todayIso()) { toast('Escolha uma data a partir de hoje'); return; }
+  if (!selectedSlot) { toast('Selecione um horário'); return; }
+  const btn = $('confirmBtn'); btn.disabled = true;
+  try {
+    await api('/agendamentos', { method: 'POST', body: { prestadorId: currentProvider.id, servico: $('bookService').value, data: date, hora: selectedSlot } });
+    toast('Agendamento confirmado!');
+    show('orders');
+  } catch (e) {
+    toast(e.message);
+    if (e.status === 409 || e.status === 400) loadSlots();
+  } finally { btn.disabled = false; }
+}
+
+// ---------- produtos ----------
+async function renderProducts() {
+  const t = ticket('products'), c = $('category').value;
+  if (!$('productsList').children.length) $('productsList').innerHTML = LOADING;
+  try {
+    const list = await api(`/produtos${c ? '?categoria=' + encodeURIComponent(c) : ''}`);
+    if (!isCurrent('products', t)) return;
+    $('productsList').innerHTML = list.length ? list.map(p => {
+      const esg = p.estoque <= 0, q = Math.min(qty[p.id] || 1, Math.max(p.estoque, 1));
+      qty[p.id] = q;
+      return `<div class="card product"><div class="productpic">${esc(p.icone)}</div><div style="flex:1"><h3>${esc(p.nome)}</h3><div class="muted">${esc(p.categoria)} · ${esg ? 'Esgotado' : p.estoque + ' em estoque'}</div><div class="row" style="margin-top:8px"><span class="price">${BRL.format(p.preco)}</span>${esg ? '' : `<div class="qty"><button onclick="changeQty(${p.id},-1,${p.estoque})" aria-label="Diminuir quantidade">−</button><span>${q}</span><button onclick="changeQty(${p.id},1,${p.estoque})" aria-label="Aumentar quantidade">+</button></div>`}</div><button class="btn" style="width:100%;margin-top:10px"${esg ? ' disabled' : ''} onclick="buy(${p.id},this)">${esg ? 'Esgotado' : 'Comprar · ' + BRL.format(p.preco * q)}</button></div></div>`;
+    }).join('') : '<div class="empty">Nenhum produto nesta categoria.</div>';
+  } catch (e) { if (isCurrent('products', t)) $('productsList').innerHTML = errorBox(e.message, 'renderProducts()'); }
+}
+
+function changeQty(id, d, max) { qty[id] = Math.min(Math.max((qty[id] || 1) + d, 1), max); renderProducts(); }
+
+async function buy(id, btn) {
+  btn.disabled = true;
+  const q = qty[id] || 1;
+  try {
+    await api('/pedidos', { method: 'POST', body: { itens: [{ produtoId: id, quantidade: q }] } });
+    qty[id] = 1;
+    toast(q > 1 ? `${q} unidades adicionadas aos pedidos` : 'Produto adicionado aos pedidos');
+  } catch (e) { toast(e.message); }
+  renderProducts();
+}
+
+// ---------- atividade ----------
+async function renderOrders(filter) {
+  currentFilter = filter;
+  const t = ticket('orders');
+  document.querySelectorAll('#orderFilters button').forEach(b => b.classList.toggle('secondary', b.dataset.filter !== filter));
+  $('ordersList').innerHTML = LOADING;
+  try {
+    const list = await api(`/atividade?tipo=${filter}`);
+    if (!isCurrent('orders', t)) return;
+    $('ordersList').innerHTML = list.length ? list.map(o => {
+      const when = o.tipo === 'service' ? fmtDateTime(o.dataReferencia) : `Compra · entrega prevista ${fmtDate(o.entregaPrevista)}`;
+      return `<div class="card${o.status === 'Cancelado' ? ' cancelled' : ''}" style="margin-bottom:12px"><div class="row"><span class="tag">${o.tipo === 'service' ? 'SERVIÇO' : 'PRODUTO'}</span><span class="muted">${esc(o.status)}</span></div><h3 style="margin-top:12px">${esc(o.titulo)}</h3><div class="muted">${when}</div>${o.taxaCancelamento != null ? `<div class="muted" style="margin-top:6px">Taxa de cancelamento: ${BRL.format(o.taxaCancelamento)}</div>` : ''}<div class="row" style="margin-top:13px"><span class="price">${BRL.format(o.valor)}</span>${o.podeCancelar ? `<button class="btn danger" onclick="cancelOrder('${o.tipo}',${o.id},${o.taxaCancelamentoPrevista},this)">Cancelar</button>` : ''}</div></div>`;
+    }).join('') : `<div class="empty">Você ainda não possui ${filter === 'service' ? 'agendamentos' : filter === 'product' ? 'compras' : 'compras ou agendamentos'}.</div>`;
+  } catch (e) { if (isCurrent('orders', t)) $('ordersList').innerHTML = errorBox(e.message, `renderOrders('${filter}')`); }
+}
+
+async function cancelOrder(tipo, id, taxa, btn) {
+  if (!confirm(`Cancelamento sujeito a custo de ${BRL.format(taxa)}. Deseja continuar?`)) return;
+  btn.disabled = true;
+  try {
+    await api(`/${tipo === 'service' ? 'agendamentos' : 'pedidos'}/${id}/cancelar`, { method: 'POST' });
+    toast('Item cancelado.');
+  } catch (e) { toast(e.message); }
+  renderOrders(currentFilter);
+}
+
+// ---------- início ----------
+async function renderHome() {
+  const t = ticket('home');
+  try {
+    const next = await api('/agendamentos/proximos?limite=2');
+    if (!isCurrent('home', t)) return;
+    $('homeOrders').innerHTML = next.length ? next.map(o => `<div class="card" style="margin-bottom:10px"><div class="row"><h3>${esc(o.titulo)}</h3><span class="tag">${esc(o.status)}</span></div><div class="muted" style="margin-top:6px">${fmtDateTime(o.dataReferencia)}</div></div>`).join('')
+      : `<div class="empty">Nenhum serviço agendado.<br><button class="btn" style="margin-top:12px" onclick="show('services')">Agendar serviço</button></div>`;
+  } catch (e) { if (isCurrent('home', t)) $('homeOrders').innerHTML = errorBox(e.message, 'renderHome()'); }
+}
+
+let toastTimer;
+function toast(t) { const x = $('toast'); x.textContent = t; x.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => x.style.display = 'none', 2800); }
+
+// ---------- login com Google ----------
+let googleClientId = null, googleReady = false;
+
+function showLogin(msg) {
+  document.querySelector('.app').classList.add('logged-out');
+  $('greeting').textContent = 'Como podemos ajudar?';
+  const box = $('loginMsg');
+  box.textContent = msg || '';
+  box.classList.toggle('hidden', !msg);
+  show('login');
+  renderGoogleButton();
+}
+
+function renderGoogleButton() {
+  if (!googleClientId) { $('googleBtn').innerHTML = '<div class="notice">O login com Google ainda não foi configurado no servidor.</div>'; return; }
+  if (!window.google?.accounts?.id) { setTimeout(renderGoogleButton, 200); return; } // script do Google ainda carregando
+  if (!googleReady) {
+    google.accounts.id.initialize({ client_id: googleClientId, callback: onGoogleCredential, ux_mode: 'popup', auto_select: false });
+    googleReady = true;
+  }
+  $('googleBtn').innerHTML = '';
+  google.accounts.id.renderButton($('googleBtn'), { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'pt-BR', width: 280 });
+}
+
+async function onGoogleCredential(resp) {
+  $('loginMsg').classList.add('hidden');
+  try {
+    await api('/auth/google', { method: 'POST', body: { credential: resp.credential } });
+    await startApp();
+  } catch (e) { $('loginMsg').textContent = e.message; $('loginMsg').classList.remove('hidden'); }
+}
+
+async function logout() {
+  if (!confirm('Sair da sua conta?')) return;
+  try { await api('/auth/logout', { method: 'POST' }); } catch {}
+  window.google?.accounts?.id?.disableAutoSelect();
+  showLogin();
+}
+
+// ---------- inicialização ----------
+async function startApp() {
+  const [me, cat] = await Promise.all([api('/me'), api('/catalogo')]);
+  document.querySelector('.app').classList.remove('logged-out');
+  $('greeting').textContent = `Olá, ${me.nome.split(' ')[0]}! Como podemos ajudar?`;
+  $('accountBtn').innerHTML = me.fotoUrl ? `<img src="${esc(me.fotoUrl)}" alt="" referrerpolicy="no-referrer">` : esc(me.nome.charAt(0).toUpperCase());
+  $('serviceType').innerHTML = cat.tiposServico.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  $('category').innerHTML = '<option value="">Todas as categorias</option>' + cat.categorias.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  show('home');
+}
+
+async function init() {
+  $('serviceDate').min = todayIso();
+  try {
+    googleClientId = (await api('/auth/config')).googleClientId;
+    await startApp();
+  } catch (e) {
+    if (e.status === 401) showLogin();
+    else { show('login'); $('googleBtn').innerHTML = errorBox(e.message, 'init()'); }
+  }
+}
+init();
+</script></body></html>

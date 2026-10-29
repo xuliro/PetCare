@@ -1,0 +1,8 @@
+node_modules
+.env
+.git
+.github
+test
+db
+scripts
+*.md

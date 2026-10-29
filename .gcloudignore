@@ -1,0 +1,6 @@
+# Enviado ao Cloud Build no "gcloud run deploy --source ."
+.git
+.github
+node_modules
+.env
+test

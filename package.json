@@ -1,0 +1,22 @@
+{
+  "name": "petcare-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:migrate:demo": "node scripts/migrate.js --demo",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "google-auth-library": "9.15.0",
+    "jsonwebtoken": "9.0.2",
+    "pg": "8.13.1"
+  }
+}
